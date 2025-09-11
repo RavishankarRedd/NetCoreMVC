@@ -12,7 +12,7 @@ namespace LaptopCart.Models
         [StringLength(500, ErrorMessage = "Description cannot be longer than 500 characters")]
         public string Description { get; set; }
         public decimal Price { get; set; }
-        public string ImagePath { get; set; }
+        public string? ImagePath { get; set; }
         public DateTime CreatedAt { get; set; }
 
         [NotMapped]
