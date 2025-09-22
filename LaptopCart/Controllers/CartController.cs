@@ -29,6 +29,7 @@ namespace LaptopCart.Controllers
             cartFromDb.Quantity += 1;
             _context.CartItems.Update(cartFromDb);
             await _context.SaveChangesAsync();
+            TempData["success"] = "Cart Item Incremented Successfully";
             return RedirectToAction(nameof(Index));
         }
         public async Task<IActionResult> Minus(int cartId)
@@ -54,7 +55,7 @@ namespace LaptopCart.Controllers
                 await _context.SaveChangesAsync();
 
             }
-
+            TempData["success"] = "Cart Item Decremented Successfully";
             return RedirectToAction(nameof(Index));
         }
 
@@ -65,7 +66,7 @@ namespace LaptopCart.Controllers
             _context.CartItems.Remove(cartFromDb);
             HttpContext.Session.SetInt32(SD.SessionCart, _context.CartItems.Count(x => x.UserId == userId) - 1);
             _context.SaveChangesAsync();
-            
+            TempData["success"] = "Cart Item Removed Successfully";
             return RedirectToAction(nameof(Index));
         }
 
